@@ -1,0 +1,3 @@
+## 2026-04-23 - [Missing ARIA labels on Icon-only Close Buttons]
+**Learning:** Found a common pattern where icon-only close buttons (typically marked with a '×') lacked aria-labels. Screen readers would fail to provide useful context when reading these buttons. Additionally, using a hardcoded string would break accessibility for non-English users in an internationalized application.
+**Action:** Always ensure that icon-only buttons include an `aria-label`. In Vue components using `vue-i18n`, use the translation function (e.g., `:aria-label="$t('common.close')"`) to ensure accessibility is preserved across all supported languages.
