@@ -1,0 +1,3 @@
+## 2024-05-15 - Missing ARIA Labels on Detail/Modal Close Buttons
+**Learning:** Across the application's Vue components (e.g., GraphPanel, HistoryDatabase, Step1GraphBuild, Step2EnvSetup), there is a recurring pattern of using an icon-only button (containing only '×' or '\u00D7') for closing detail panels and modals without any accessible name.
+**Action:** When creating or maintaining detail panels, modals, or any component with a dismissable UI, explicitly verify that icon-only buttons include the `:aria-label="$t('common.close')"` attribute. Ensure this standard is applied consistently across the design system to ensure screen reader compatibility and honor i18n support.
