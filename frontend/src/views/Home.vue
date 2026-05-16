@@ -42,7 +42,7 @@
             <div v-for="(file, index) in files" :key="`${file.name}-${index}`" class="file-chip">
               <span class="file-badge">{{ getFileTypeBadge(file.name) }}</span>
               <span class="file-name">{{ file.name }}</span>
-              <button class="file-remove" @click.stop="removeFile(index)">×</button>
+              <button class="file-remove" @click.stop="removeFile(index)" :aria-label="$t('common.remove')">×</button>
             </div>
           </div>
         </div>
@@ -65,14 +65,14 @@
         <div class="url-row">
           <svg class="url-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
           <input v-model="urlInput" type="url" class="url-input" placeholder="Paste URL or YouTube link" :disabled="loading" @keydown.enter.prevent="addUrl" />
-          <button class="url-add" @click="addUrl" :disabled="!urlInput.trim() || loading">+</button>
+          <button class="url-add" @click="addUrl" :disabled="!urlInput.trim() || loading" aria-label="Add URL">+</button>
         </div>
 
         <div v-if="urls.length > 0" class="url-chips">
           <div v-for="(url, index) in urls" :key="url" class="file-chip">
             <span class="file-badge">{{ isYouTubeUrl(url) ? 'YT' : 'URL' }}</span>
             <span class="file-name">{{ url }}</span>
-            <button class="file-remove" @click.stop="removeUrl(index)">×</button>
+            <button class="file-remove" @click.stop="removeUrl(index)" :aria-label="$t('common.remove')">×</button>
           </div>
         </div>
       </div>
