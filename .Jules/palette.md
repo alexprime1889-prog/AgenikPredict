@@ -1,0 +1,3 @@
+## 2024-05-17 - Missing ARIA Labels on Icon-Only Buttons
+**Learning:** Found a consistent pattern across multiple components (`Home.vue`, `Step2EnvSetup.vue`, `HistoryDatabase.vue`, `GraphPanel.vue`, `Step1GraphBuild.vue`, `Process.vue`) where icon-only close/remove buttons ("×") lacked `aria-label` attributes, rendering them inaccessible to screen readers.
+**Action:** When creating or reviewing components with icon-only interactive elements (like "×" close buttons or "trash" remove buttons), always ensure an appropriate `aria-label` is present (e.g., `:aria-label="$t('common.close')"`), especially in Vue apps using `vue-i18n` for localization.
