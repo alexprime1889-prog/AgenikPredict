@@ -1,0 +1,3 @@
+## 2024-05-18 - Missing ARIA labels on bare character icon buttons
+**Learning:** Found a specific pattern in custom modal/panel components across this application where bare `×` characters (or `\u00D7`) were consistently used for close and remove buttons without an accessible name. This creates a severe accessibility issue where screen reader users encounter interactive elements read only as "multiplication sign" or simply blank instead of "Close" or "Remove".
+**Action:** Enforce project convention by systematically auditing all raw `×` characters in button tags and consistently adding `:aria-label="$t('common.close')"` or `:aria-label="$t('common.remove')"` using the `vue-i18n` plugin to ensure proper screen reader support and translation handling.
