@@ -61,7 +61,7 @@
                 <span v-if="selectedItem.type === 'node'" class="detail-badge" :style="{ background: selectedItem.color }">
                   {{ selectedItem.entityType }}
                 </span>
-                <button class="detail-close" @click="closeDetailPanel">×</button>
+                <button class="detail-close" :aria-label="$t('common.close')" @click="closeDetailPanel">×</button>
               </div>
 
               <!-- Node details -->
