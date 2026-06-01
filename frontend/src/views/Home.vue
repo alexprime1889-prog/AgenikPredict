@@ -42,7 +42,7 @@
             <div v-for="(file, index) in files" :key="`${file.name}-${index}`" class="file-chip">
               <span class="file-badge">{{ getFileTypeBadge(file.name) }}</span>
               <span class="file-name">{{ file.name }}</span>
-              <button class="file-remove" @click.stop="removeFile(index)">×</button>
+              <button class="file-remove" :aria-label="$t('common.close')" @click.stop="removeFile(index)">×</button>
             </div>
           </div>
         </div>
@@ -72,7 +72,7 @@
           <div v-for="(url, index) in urls" :key="url" class="file-chip">
             <span class="file-badge">{{ isYouTubeUrl(url) ? 'YT' : 'URL' }}</span>
             <span class="file-name">{{ url }}</span>
-            <button class="file-remove" @click.stop="removeUrl(index)">×</button>
+            <button class="file-remove" :aria-label="$t('common.close')" @click.stop="removeUrl(index)">×</button>
           </div>
         </div>
       </div>
