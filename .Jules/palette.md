@@ -1,0 +1,3 @@
+## 2026-06-19 - Literal Multiplication Sign (×) Accessibility in Dismiss Actions
+**Learning:** The application frequently uses a literal '×' character (`&times;` or `\u00d7`) inside `<button>` elements for close, dismiss, or remove actions (e.g., in `close-btn`, `modal-close`, `detail-close`, `file-remove`). Without an explicit text alternative, screen readers will vocalize this as "multiply" or similar math-related terms, completely obscuring the button's actual intent to users relying on assistive technology.
+**Action:** When adding or encountering an icon-only dismiss button using '×', ensure it is accompanied by a descriptive `aria-label`. In this application's localization context, the standard approach is to use `:aria-label="$t('common.close')"`.
