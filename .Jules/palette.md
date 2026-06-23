@@ -1,0 +1,3 @@
+## 2025-05-18 - Add ARIA Labels to Icon-Only Buttons
+**Learning:** Found multiple instances where close ('×') or remove buttons lacked ARIA labels, making them invisible or confusing to screen reader users. The project uses vue-i18n, and specifically, the memory states: "By project convention, icon-only close or remove buttons (e.g., '×' or '\u00d7') must include an ARIA label for screen reader accessibility. Use ':aria-label=\"$t('common.close')\"' for both close and remove actions, as 'common.remove' is not defined in the existing locale files."
+**Action:** Use `:aria-label="$t('common.close')"` on all instances of `<button>×</button>` and similar icon-only buttons across Vue components.
